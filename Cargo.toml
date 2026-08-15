@@ -1,0 +1,37 @@
+[package]
+name = "rerank-local"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+description = "Local FP32 MiniLM CrossEncoder reranking runtime"
+license = "MIT"
+repository = "https://github.com/dotnetpower/rerank-local"
+publish = false
+
+[lib]
+name = "rerank_local"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+candle-core = "0.11"
+candle-nn = "0.11"
+candle-transformers = "0.11"
+pyo3 = { version = "0.22", features = ["abi3-py39"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1"
+tokenizers = "0.23"
+
+[features]
+default = []
+cuda = ["candle-core/cuda", "candle-nn/cuda", "candle-transformers/cuda"]
+
+[profile.release]
+lto = true
+overflow-checks = true
+
+[lints.rust]
+unexpected_cfgs = "allow"
+
+[lints.clippy]
+useless_conversion = "allow"
